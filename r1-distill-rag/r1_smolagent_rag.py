@@ -23,7 +23,7 @@ def get_model(model_id):
 
 # Create the reasoner for better RAG
 reasoning_model = get_model(reasoning_model_id)
-reasoner = CodeAgent(tools=[], model=reasoning_model, add_base_tools=False, max_steps=2)
+reasoner = CodeAgent(tools=[], model=reasoning_model, add_base_tools=False, max_steps=5)
 
 # Initialize vector store and embeddings
 embeddings = HuggingFaceEmbeddings(
@@ -52,13 +52,13 @@ def rag_with_reasoner(user_query: str) -> str:
     # Create prompt with context
     prompt = f"""Based on the following context, answer the user's question. Be concise and specific.
     If there isn't sufficient information, give as your answer a better query to perform RAG with.
-    
-Context:
-{context}
 
-Question: {user_query}
+    Context:
+    {context}
 
-Answer:"""
+    Question: {user_query}
+
+    Answer:"""
     
     # Get response from reasoning model
     response = reasoner.run(prompt, reset=False)
@@ -66,7 +66,8 @@ Answer:"""
 
 # Create the primary agent to direct the conversation
 tool_model = get_model(tool_model_id)
-primary_agent = ToolCallingAgent(tools=[rag_with_reasoner], model=tool_model, add_base_tools=False, max_steps=3)
+
+primary_agent = ToolCallingAgent(tools=[rag_with_reasoner], model=tool_model, add_base_tools=False, max_steps=5)
 
 # Example prompt: Compare and contrast the services offered by RankBoost and Omni Marketing
 def main():

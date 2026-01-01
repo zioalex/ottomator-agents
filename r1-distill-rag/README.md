@@ -70,6 +70,9 @@ ollama create deepseek-r1:7b-8k -from ollama_models/Deepseek-r1-7b-8k
 
 # Create Qwen model with 8k context - recommended for conversation
 ollama create qwen2.5:14b-instruct-8k -from ollama_models/Qwen-14b-Instruct-8k
+
+# Custom Smolm2 model with 8b context
+ollama create smoolm2:1_8b -f ollama_models/Smollm2
 ```
 
 Feel free to experiment with other models or context window sizes by modifying the model files in the `ollama_models` directory.
